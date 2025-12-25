@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
             KotlinBankTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "Android",
+                        name = "Android studio",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
