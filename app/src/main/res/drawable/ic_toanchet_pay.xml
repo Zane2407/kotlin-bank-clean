@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/drawable/ic_toanchet_pay.xml -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Wallet shape -->
+    <path
+        android:fillColor="#3AB4F2"/>
+
+    <!-- Dollar/currency symbol inside wallet -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12 11c-1.1 0-2 .9-2 2h1.5c0-.28.22-.5.5-.5s.5.22.5.5-.22.5-.5.5H10v1h2v-1.5c0-.28.22-.5.5-.5s.5.22.5.5-.22.5-.5.5H12v1h1.5v-1.5c0-.83-.67-1.5-1.5-1.5z"/>
+</vector>

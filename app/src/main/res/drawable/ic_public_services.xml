@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/drawable/ic_public_services.xml -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Building / public service icon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M3 21h18v-2H3v2zm2-4h14v-8H5v8zm2-6h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zM12 3L2 9h20L12 3z"/>
+</vector>
