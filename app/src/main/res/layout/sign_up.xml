@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="center_horizontal"
+            android:src="@drawable/logo" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="GLO BANK"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#0A2A66"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:text="Full Name"
+            android:textStyle="bold"
+            android:textColor="#0A2A66"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            />
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:drawablePadding="15dp"
+            android:gravity="center_vertical"
+            android:drawableStart="@drawable/ic_mail"
+            android:hint="Enter your full name"
+            android:padding="12dp" />
+
+        <TextView
+            android:text="Email Address"
+            android:textColor="#0A2A66"
+            android:textStyle="bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter your email"
+            android:drawableStart="@drawable/mail"
+            android:drawablePadding="15dp"
+            android:inputType="textEmailAddress"
+
+            android:padding="12dp"
+            android:layout_marginBottom="16dp" />
+        <TextView
+            android:text="Phone Number"
+            android:textColor="#0A2A66"
+            android:textStyle="bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter your phone number"
+            android:inputType="phone"
+            android:drawableStart="@drawable/ic_phone"
+            android:drawablePadding="15dp"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp" />
+        <TextView
+            android:text="Password"
+            android:textColor="#0A2A66"
+            android:textStyle="bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Create your password"
+            android:inputType="phone"
+            android:drawableStart="@drawable/ic_lock"
+            android:drawablePadding="15dp"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp" />
+        <TextView
+            android:text="Confirm Password"
+            android:textColor="#0A2A66"
+            android:textStyle="bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Confirm your password"
+            android:inputType="phone"
+            android:drawableStart="@drawable/ic_lock"
+            android:drawablePadding="15dp"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp" />
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Create Account"
+            android:backgroundTint="#DC0B0A0A"
+            android:textColor="#FBFCFD"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Already have an account? Sign In"
+            android:textColor="#FF2252"
+            android:layout_gravity="center_horizontal" />
+
+    </LinearLayout>
+</ScrollView>
