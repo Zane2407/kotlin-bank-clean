@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RadioGroup
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:layout_margin="16dp"
+        android:elevation="8dp"
+        android:background="@drawable/bg_navigation_bar">
+
+        <RadioButton
+            android:id="@+id/nav_home"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:button="@null"
+            android:drawableTop="@drawable/ic_home"
+            android:drawableTint="@color/nav_item_color_state"
+            android:gravity="center"
+            android:text="Home"
+            android:textSize="12sp"
+            android:textColor="@color/nav_item_color_state" />
+
+        <RadioButton
+            android:id="@+id/nav_transactions"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:button="@null"
+            android:checked="true"
+            android:drawableTop="@drawable/ic_credit_card"
+            android:drawableTint="@color/nav_item_color_state"
+            android:gravity="center"
+            android:text="Transaction"
+            android:textSize="12sp"
+            android:textColor="@color/nav_item_color_state" />
+
+        <RadioButton
+            android:id="@+id/nav_profile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:button="@null"
+            android:drawableTop="@drawable/ic_profile"
+            android:drawableTint="@color/nav_item_color_state"
+            android:gravity="center"
+            android:text="Profile"
+            android:textSize="12sp"
+            android:textColor="@color/nav_item_color_state" />
+
+        <RadioButton
+            android:id="@+id/nav_report"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:button="@null"
+            android:drawableTop="@drawable/ic_document"
+            android:drawableTint="@color/nav_item_color_state"
+            android:gravity="center"
+            android:text="Report"
+            android:textSize="12sp"
+            android:textColor="@color/nav_item_color_state" />
+
+        <RadioButton
+            android:id="@+id/nav_notifications"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:button="@null"
+            android:drawableTop="@drawable/ic_notifications"
+            android:drawableTint="@color/nav_item_color_state"
+            android:gravity="center"
+            android:text="Notifications"
+            android:textSize="12sp"
+            android:textColor="@color/nav_item_color_state" />
+
+    </RadioGroup>
+</RelativeLayout>
