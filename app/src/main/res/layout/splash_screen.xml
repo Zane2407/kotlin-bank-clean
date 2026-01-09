@@ -19,7 +19,7 @@
             android:id="@+id/imgLogo"
             android:layout_width="150dp"
             android:layout_height="150dp"
-            android:src="@drawable/bank"
+            android:src="@drawable/logo"
             android:contentDescription="Logo"/>
 
         <!-- app name -->

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -7,96 +7,110 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#DDDDDD"/>
+        android:background="#E3E7EF" />
 
-    <!-- bottom -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="90dp"
+        android:layout_height="64dp"
         android:orientation="horizontal"
-        android:background="@android:color/white"
+        android:background="#FFFFFF"
         android:gravity="center">
 
-        <!-- home -->
         <LinearLayout
+            android:id="@+id/navHome"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:gravity="center">
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/home"/>
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/home"
+                android:contentDescription="Home" />
 
             <TextView
                 android:layout_height="wrap_content"
                 android:layout_width="wrap_content"
                 android:text="Home"
-                android:textSize="12sp"/>
+                android:textSize="12sp"
+                android:textColor="#0F2C56" />
         </LinearLayout>
 
-        <!-- transaction-->
         <LinearLayout
+            android:id="@+id/navTransactions"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:gravity="center">
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/transaction"/>
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/transaction"
+                android:contentDescription="Transactions" />
 
             <TextView
                 android:layout_height="wrap_content"
                 android:layout_width="wrap_content"
-                android:text="Transaction"
-                android:textSize="12sp"/>
+                android:text="Transactions"
+                android:textSize="12sp"
+                android:textColor="#5A6B7A" />
         </LinearLayout>
 
-        <!-- profile-->
         <LinearLayout
+            android:id="@+id/navProfile"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:gravity="center">
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/user"/>
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/user"
+                android:contentDescription="Profile" />
 
             <TextView
                 android:layout_height="wrap_content"
                 android:layout_width="wrap_content"
                 android:text="Profile"
-                android:textSize="12sp"/>
+                android:textSize="12sp"
+                android:textColor="#5A6B7A" />
         </LinearLayout>
 
-        <!--Notification-->
         <LinearLayout
+            android:id="@+id/navNotifications"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:gravity="center">
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/notification"/>
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/notification"
+                android:contentDescription="Notifications" />
 
             <TextView
                 android:layout_height="wrap_content"
                 android:layout_width="wrap_content"
-                android:text="Notification"
-                android:textSize="12sp"/>
+                android:text="Notifications"
+                android:textSize="12sp"
+                android:textColor="#5A6B7A" />
         </LinearLayout>
 
     </LinearLayout>
-
 </LinearLayout>

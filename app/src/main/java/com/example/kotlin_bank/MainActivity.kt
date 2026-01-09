@@ -1,47 +1,92 @@
 package com.example.kotlin_bank
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.kotlin_bank.ui.theme.KotlinBankTheme
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.kotlin_bank.models.AccountDto
+import com.example.kotlin_bank.network.ApiClient
+import com.example.kotlin_bank.network.TokenStore
+import kotlinx.coroutines.launch
+import java.util.Locale
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
+    private var accounts: List<AccountDto> = emptyList()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            KotlinBankTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android studio",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+        ApiClient.init(applicationContext)
+
+        if (!ensureLoggedIn()) {
+            return
+        }
+
+        setContentView(R.layout.mainpage)
+        findViewById<TextView>(R.id.tvTitle).text = "Home"
+
+        findViewById<LinearLayout>(R.id.actionTransfer).setOnClickListener {
+            openActivity(TransactionsActivity::class.java)
+        }
+        findViewById<LinearLayout>(R.id.actionDeposit).setOnClickListener {
+            openActivity(TransactionsActivity::class.java)
+        }
+        findViewById<LinearLayout>(R.id.actionWithdraw).setOnClickListener {
+            openActivity(TransactionsActivity::class.java)
+        }
+        findViewById<LinearLayout>(R.id.actionHistory).setOnClickListener {
+            openActivity(TransactionsActivity::class.java)
+        }
+
+        setupBottomNav()
+        loadAccounts()
+    }
+
+    private fun setupBottomNav() {
+        findViewById<LinearLayout>(R.id.navHome).setOnClickListener { }
+        findViewById<LinearLayout>(R.id.navTransactions).setOnClickListener {
+            openActivity(TransactionsActivity::class.java)
+        }
+        findViewById<LinearLayout>(R.id.navProfile).setOnClickListener {
+            openActivity(AccountActivity::class.java)
+        }
+        findViewById<LinearLayout>(R.id.navNotifications).setOnClickListener {
+            openActivity(NotificationsActivity::class.java)
+        }
+    }
+
+    private fun loadAccounts() {
+        lifecycleScope.launch {
+            try {
+                accounts = ApiClient.service.getAccounts()
+                val first = accounts.firstOrNull()
+                if (first != null) {
+                    val balanceText = String.format(Locale.US, "$%.2f", first.balance)
+                    findViewById<TextView>(R.id.tvTotalBalance).text = balanceText
+                    findViewById<TextView>(R.id.tvAccountNumberHome).text =
+                        "Account - ${first.accountNumber}"
+                } else {
+                    Toast.makeText(this@MainActivity, "No accounts found.", Toast.LENGTH_SHORT).show()
                 }
+            } catch (e: Exception) {
+                Toast.makeText(this@MainActivity, "Failed to load accounts.", Toast.LENGTH_SHORT).show()
             }
         }
     }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+    private fun ensureLoggedIn(): Boolean {
+        val token = TokenStore.getToken(this)
+        if (token.isNullOrBlank()) {
+            openActivity(LoginActivity::class.java)
+            finish()
+            return false
+        }
+        return true
+    }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    KotlinBankTheme {
-        Greeting("Android")
+    private fun openActivity(target: Class<*>) {
+        startActivity(Intent(this, target))
     }
 }
